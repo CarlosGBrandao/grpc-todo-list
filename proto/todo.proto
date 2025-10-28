@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+
+import "google/protobuf/empty.proto";
+
+package todo;
+
+
+option go_package = "grpc-todo-list/proto";
+
+// Enum para o status da tarefa
+enum TodoStatus {
+  TODO_STATUS_UNKNOWN = 0;
+  TODO_STATUS_PENDING = 1;
+  TODO_STATUS_COMPLETED = 2;
+}
+
+
+message Todo {
+  string id = 1;
+  string description = 2;
+  TodoStatus status = 3;
+}
+
+// --- Create ---
+message CreateTodoRequest {
+  string description = 1;
+}
+
+message CreateTodoResponse {
+  Todo todo = 1;
+}
+
+// --- List (Read) ---
+message ListTodosRequest {
+  // Filtro por status
+  TodoStatus status_filter = 1;
+}
+
+message ListTodosResponse {
+  repeated Todo todos = 1;
+}
+
+// --- Update ---
+message UpdateTodoRequest {
+  string id = 1;
+  string new_description = 2;
+  TodoStatus new_status = 3;
+}
+
+message UpdateTodoResponse {
+  Todo todo = 1;
+}
+
+// --- Delete ---
+message DeleteTodoRequest {
+  string id = 1;
+}
+
+service TodoService {
+  rpc CreateTodo(CreateTodoRequest) returns (CreateTodoResponse);
+  rpc ListTodos(ListTodosRequest) returns (ListTodosResponse);
+  rpc UpdateTodo(UpdateTodoRequest) returns (UpdateTodoResponse);
+  rpc DeleteTodo(DeleteTodoRequest) returns (google.protobuf.Empty);
+}
